@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "image-in-video-finder"
+version = "0.1.0"
+description = "Find timestamps in video where frame matches reference screenshot."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+license-files = ["LICENSE"]
+keywords = ["opencv", "video", "image-matching", "desktop-app", "pyside6"]
+authors = [
+  { name = "Matteo" }
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: X11 Applications :: Qt",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "numpy>=2.1",
+  "opencv-python>=4.10",
+  "PySide6>=6.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.11",
+]
+release = [
+  "build>=1.2",
+  "twine>=6.1",
+]
+
+[project.scripts]
+iivf-cli = "image_in_video_finder.cli:main"
+iivf-ui = "image_in_video_finder.app:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/image_in_video_finder"]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/image_in_video_finder",
+  "/tests",
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+  "/.gitignore",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
