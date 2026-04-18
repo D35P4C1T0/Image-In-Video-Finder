@@ -254,6 +254,9 @@ class MainWindow(QMainWindow):
             QSlider {
                 background: transparent;
             }
+            QCheckBox {
+                background: transparent;
+            }
             QFrame#hero, QGroupBox, QTextEdit, QLineEdit, QTableWidget {
                 background: #1b2028;
                 border: 1px solid #2e3642;

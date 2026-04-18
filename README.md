@@ -4,6 +4,12 @@ Cross-platform desktop app plus CLI for locating where a screenshot appears insi
 
 Pick a video, pick an image taken from that video, and the app finds all timestamps whose frames are similar enough. It is built for long videos, resolution mismatches, and repeatable scanning with cache reuse.
 
+<!-- README_UI_PREVIEW_START -->
+## UI Preview
+
+![Image In Video Finder UI](docs/readme/ui-preview.png)
+<!-- README_UI_PREVIEW_END -->
+
 ## Features
 
 - Cross-platform desktop UI with `PySide6`
